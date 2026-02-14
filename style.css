@@ -1,0 +1,502 @@
+/* ===========================
+   VARIABLES & RESET
+   =========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --rose-deep: #c41e5e;
+    --rose-bright: #ff5594;
+    --rose-light: #ff94c0;
+    --cream: #fff5f8;
+    --burgundy: #5a0a2e;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: linear-gradient(135deg, var(--burgundy) 0%, var(--rose-deep) 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+}
+
+/* ===========================
+   FLOATING HEARTS BACKGROUND
+   =========================== */
+.hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0;
+    animation: float-up 15s infinite ease-in-out;
+}
+
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.heart:nth-child(2) { left: 20%; animation-delay: 2s; font-size: 1.5rem; }
+.heart:nth-child(3) { left: 30%; animation-delay: 4s; }
+.heart:nth-child(4) { left: 45%; animation-delay: 1s; font-size: 2.5rem; }
+.heart:nth-child(5) { left: 60%; animation-delay: 3s; }
+.heart:nth-child(6) { left: 75%; animation-delay: 5s; font-size: 1.8rem; }
+.heart:nth-child(7) { left: 85%; animation-delay: 6s; }
+.heart:nth-child(8) { left: 90%; animation-delay: 2.5s; font-size: 2.2rem; }
+
+@keyframes float-up {
+    0% {
+        bottom: -10%;
+        opacity: 0;
+        transform: translateX(0) rotate(0deg);
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        bottom: 110%;
+        opacity: 0;
+        transform: translateX(50px) rotate(360deg);
+    }
+}
+
+/* ===========================
+   NAVIGATION
+   =========================== */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(90, 10, 46, 0.6);
+    backdrop-filter: blur(10px);
+    animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo svg {
+    width: 35px;
+    height: 35px;
+    fill: var(--rose-bright);
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.15); }
+    50% { transform: scale(1); }
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--rose-bright);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: var(--rose-bright);
+}
+
+/* ===========================
+   HERO SECTION
+   =========================== */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 5% 4rem;
+    z-index: 2;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1400px;
+    width: 100%;
+    align-items: center;
+}
+
+.hero-content {
+    animation: fadeInLeft 1s ease-out 0.3s both;
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--cream);
+}
+
+.hero-title .highlight {
+    color: var(--rose-bright);
+    font-style: italic;
+    display: block;
+    font-size: 7rem;
+    text-shadow: 0 0 40px rgba(255, 85, 148, 0.5);
+}
+
+.hero-text {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    color: rgba(255, 245, 248, 0.9);
+    font-weight: 300;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(135deg, var(--rose-bright), var(--rose-deep));
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(255, 85, 148, 0.4);
+    position: relative;
+    overflow: hidden;
+    border: none;
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255, 85, 148, 0.6);
+}
+
+/* ===========================
+   PHOTO FRAME
+   =========================== */
+.photo-frame {
+    position: relative;
+    animation: fadeInRight 1s ease-out 0.5s both;
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.frame-wrapper {
+    position: relative;
+    border-radius: 50%;
+    overflow: hidden;
+    width: 500px;
+    height: 500px;
+    margin: 0 auto;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    border: 8px solid var(--rose-bright);
+    background: var(--rose-deep);
+}
+
+.frame-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+.frame-wrapper:hover img {
+    transform: scale(1.1);
+}
+
+/* ===========================
+   DECORATIVE ROSES
+   =========================== */
+.rose-decoration {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    bottom: -30px;
+    left: -40px;
+    z-index: 10;
+}
+
+.rose {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--rose-bright), var(--rose-deep));
+    animation: rotate3d 20s infinite linear;
+}
+
+.rose::before,
+.rose::after {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--rose-bright), var(--rose-deep));
+}
+
+.rose::before {
+    top: -30px;
+    left: 10px;
+}
+
+.rose::after {
+    top: 10px;
+    left: -30px;
+}
+
+.rose:nth-child(2) {
+    left: 80px;
+    top: 20px;
+    width: 120px;
+    height: 120px;
+    animation-delay: -5s;
+}
+
+@keyframes rotate3d {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(360deg); }
+}
+
+/* ===========================
+   HEART ICON
+   =========================== */
+.heart-icon {
+    position: absolute;
+    top: -50px;
+    right: 50px;
+    width: 80px;
+    height: 80px;
+    background: var(--rose-bright);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(255, 85, 148, 0.5);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 30px rgba(255, 85, 148, 0.5);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 15px 40px rgba(255, 85, 148, 0.7);
+    }
+}
+
+.heart-icon svg {
+    width: 40px;
+    height: 40px;
+    fill: white;
+}
+
+/* ===========================
+   NAVIGATION ARROWS
+   =========================== */
+.nav-arrow {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+    z-index: 20;
+}
+
+.nav-arrow:hover {
+    background: var(--rose-bright);
+    transform: scale(1.1);
+}
+
+.nav-arrow svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+}
+
+.arrow-left {
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.arrow-right {
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+@media (max-width: 1024px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 4rem;
+    }
+
+    .hero-title .highlight {
+        font-size: 5rem;
+    }
+
+    .frame-wrapper {
+        width: 400px;
+        height: 400px;
+    }
+
+    .nav-links {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        padding: 1.5rem 3%;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        padding: 6rem 3% 3rem;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .hero-title .highlight {
+        font-size: 3.5rem;
+    }
+
+    .frame-wrapper {
+        width: 320px;
+        height: 320px;
+    }
+
+    .rose-decoration {
+        width: 120px;
+        height: 120px;
+    }
+
+    .rose {
+        width: 70px;
+        height: 70px;
+    }
+}
